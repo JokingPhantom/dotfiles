@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# kb-claude-yolo: Claude Code with Remote Control on and every permission check skipped
+#
+# Usage: kb-claude-yolo [CLAUDE ARGS...]
+# Runs `claude --remote-control --dangerously-skip-permissions`, so the session
+# can be driven from claude.ai/code or the Claude app and never asks before
+# running a command or editing a file. Only use it where that's safe.
+# shellcheck source=lib/kb.sh
+. "${BASH_SOURCE[0]%/*}/../lib/kb.sh"
+
+kb_have claude || kb_die "claude is not installed"
+exec claude --remote-control --dangerously-skip-permissions "$@"

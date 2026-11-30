@@ -87,6 +87,7 @@ shells, and AI agents. The few that must change the current shell (`kb-cd`,
 | `kb-git-commit` | Commit showing the diff; `--amend` keeps the message; `--undo` undoes the last commit, keeping changes |
 | `kb-rubocop`, `kb-prettier` | Lint/format only the files this branch changed |
 | `kb-rspec`, `kb-jest`, `kb-test` | Run the tests for what this branch changed |
+| `kb-claude-yolo`, `kb-codex-yolo` | Claude Code / Codex with Remote Control on and every permission prompt and sandbox off |
 
 Typing a command's old name (`ll`, `git-log`, `c-less`, ...) prints its new
 name. That hint goes away when the blocks at the end of `zsh/functions.zsh` and

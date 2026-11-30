@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# kb-codex-yolo: Codex with Remote Control on, no approvals, and no sandbox
+#
+# Usage: kb-codex-yolo [CODEX ARGS...]
+# Starts Codex's app-server daemon with remote control (`codex remote-control
+# start`), then runs `codex --dangerously-bypass-approvals-and-sandbox` on that
+# daemon: it never asks for approval and its commands run unsandboxed. Only use
+# it where that's safe.
+# shellcheck source=lib/kb.sh
+. "${BASH_SOURCE[0]%/*}/../lib/kb.sh"
+
+kb_have codex || kb_die "codex is not installed"
+codex remote-control start >/dev/null ||
+  echo "kb-codex-yolo: couldn't start remote control; continuing without it" >&2
+exec codex --dangerously-bypass-approvals-and-sandbox "$@"
