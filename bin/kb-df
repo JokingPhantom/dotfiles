@@ -6,6 +6,14 @@
 . "${BASH_SOURCE[0]%/*}/../lib/kb.sh"
 
 if df -hT -x tmpfs / >/dev/null 2>&1; then # GNU-style df
-  exec df -hT -x tmpfs -x devtmpfs -x squashfs -x overlay -x efivarfs -x rootfs "$@"
+  paths=$#
+  # Snaps mount as squashfs, or as fuse.snapfuse where the kernel lacks squashfs (WSL).
+  set -- -hT -x tmpfs -x devtmpfs -x squashfs -x fuse.snapfuse -x overlay -x efivarfs -x rootfs "$@"
+  if [ "$paths" = 0 ] && [ "$(kb_os)" = wsl ]; then
+    # WSL mounts its GPU drivers and libraries under /usr/lib/wsl; hide them unless asked for.
+    df "$@" | awk 'NR == 1 || $NF !~ /^\/usr\/lib\/wsl(\/|$)/'
+    exit "${PIPESTATUS[0]}"
+  fi
+  exec df "$@"
 fi
 exec df -hl "$@"
