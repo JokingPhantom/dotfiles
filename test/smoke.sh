@@ -10,6 +10,9 @@ trap 'rm -rf "$TMP"' EXIT
 export HOME=$TMP/home
 unset ZDOTDIR
 mkdir -p "$HOME"
+# Ubuntu's /etc/bash.bashrc prints a "use sudo" hint to members of the sudo
+# group whose $HOME has neither of these files; the new $HOME has neither.
+touch "$HOME/.sudo_as_admin_successful"
 fail() { echo "FAIL: $*" >&2; exit 1; }
 
 echo 'export FROM_BEFORE=1' >"$HOME/.zshrc" # an installer's line, which install must keep
