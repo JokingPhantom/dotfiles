@@ -102,6 +102,13 @@ if command -v zsh >/dev/null 2>&1; then
   DOTFILES_SSH_AGENT=0 zsh -i -c 'whence -w kb-cd kb-mkdir kb-alert kb-history kb-zsh __prompt_precmd >/dev/null && [ "$FROM_BEFORE" = 1 ]' \
     2>"$TMP/zstderr" </dev/null || fail "zsh interactive startup: $(cat "$TMP/zstderr")"
   grep . "$TMP/zstderr" && fail "zsh startup wrote to stderr"
+  # Homebrew goes ahead of macOS's old system copies, in login shells too (path_helper).
+  if [ -d /opt/homebrew/bin ]; then
+    for flags in -c -lc; do
+      p=$(PATH=/usr/bin:/bin:/usr/sbin:/sbin zsh $flags 'print -r -- $PATH' </dev/null 2>/dev/null)
+      case ":$p:" in *:/opt/homebrew/bin:*:/usr/bin:*) ;; *) fail "zsh $flags: Homebrew not before /usr/bin: $p" ;; esac
+    done
+  fi
   out=$(DOTFILES_SSH_AGENT=0 zsh -i -c 'alias; whence -w grep run-help which-command' 2>&1 </dev/null)
   [ "$out" = "$(printf 'grep: function\nrun-help: function\nwhich-command: function')" ] ||
     fail "zsh should define no aliases, grep/run-help/which-command as functions: $out"

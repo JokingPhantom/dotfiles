@@ -7,7 +7,10 @@
 . "${BASH_SOURCE[0]%/*}/../lib/kb.sh"
 
 if kb_have eza; then
-  exec eza -alF --git --group-directories-first --time-style=long-iso "$@"
+  # eza reads file names from stdin when stdin isn't a terminal (agents, pipes,
+  # cron) and then lists nothing, so name the current directory when no path is given.
+  for arg in "$@"; do case $arg in -*) ;; *) exec eza -alF --git --group-directories-first --time-style=long-iso "$@" ;; esac; done
+  exec eza -alF --git --group-directories-first --time-style=long-iso "$@" .
 elif ls --group-directories-first -d . >/dev/null 2>&1; then # GNU-style ls
   exec ls -alFh --group-directories-first --time-style=long-iso --color=auto "$@"
 else

@@ -42,8 +42,9 @@ if __dotfiles_have mise; then eval "$(mise activate zsh)"; fi
 __dotfiles_cached_init direnv direnv hook zsh
 __dotfiles_cached_init zoxide zoxide init zsh # z <dir-fragment>
 
-# fzf: Ctrl-R history search, Ctrl-T file picker, Alt-C cd
-if __dotfiles_have fzf; then
+# fzf: Ctrl-R history search, Ctrl-T file picker, Alt-C cd. Only with a line
+# terminal: without one (agents' shells) its key bindings print zle errors.
+if __dotfiles_have fzf && [[ -t 0 ]]; then
   if fzf --zsh >/dev/null 2>&1; then # fzf 0.48+
     eval "$(fzf --zsh)"
   else

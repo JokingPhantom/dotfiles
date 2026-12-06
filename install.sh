@@ -106,6 +106,9 @@ install_zsh() {
 # Put settings for this machine only (work aliases, local paths) in
 # ~/.zshrc.d/*.zsh or below the next line. Tool installers that append here
 # are fine; what they add stays on this machine."
+  install_zsh_stub "$zdot/.zprofile" "$DOTFILES/zsh/zprofile.zsh" \
+"# ~/.zprofile: machine-local; read by login zsh after /etc/zprofile.
+# The line below undoes macOS path_helper's PATH reordering."
   run mkdir -p "$HOME/.zshrc.d"
 }
 
@@ -135,7 +138,9 @@ install_gitconfig() {
 
 install_tools() {
   local apt_pkgs="zsh bat fd-find ripgrep fzf eza git-delta zoxide shellcheck tmux tree htop trash-cli"
-  local brew_pkgs="bash bash-completion@2 bat fd ripgrep fzf eza git-delta zoxide shellcheck tmux tree htop watch"
+  # Current git, python, make, curl and rsync (macOS's lag years), and tools AI agents use well.
+  local brew_pkgs="bash bash-completion@2 bat fd ripgrep fzf eza git-delta zoxide shellcheck tmux tree htop watch
+    git python make curl rsync uv yq ast-grep shfmt hyperfine watchexec"
   if command -v brew >/dev/null 2>&1; then
     # shellcheck disable=SC2086
     run brew install $brew_pkgs

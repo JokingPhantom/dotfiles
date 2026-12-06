@@ -5,7 +5,8 @@
 # shellcheck source=lib/kb.sh
 . "${BASH_SOURCE[0]%/*}/../lib/kb.sh"
 
-if [ $# -eq 2 ] && kb_have delta; then
+# delta only for a terminal; piped output (agents, scripts, grep) stays a plain unified diff.
+if [ $# -eq 2 ] && [ -t 1 ] && kb_have delta; then
   exec delta "$@"
 fi
 opts=(-u)

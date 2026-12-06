@@ -14,6 +14,27 @@ case ":$PATH:" in
   *) export PATH="$PATH:$DOTFILES/bin" ;;
 esac
 
+# Homebrew ahead of the system's copies, just before the first system directory
+# so ~/.local/bin, rbenv and nvm still win. Same as zsh/zshenv.zsh.
+__dotfiles_brew_path() {
+  local d brew= out= placed= IFS=:
+  for d in /opt/homebrew/opt/make/libexec/gnubin /opt/homebrew/opt/curl/bin \
+    /opt/homebrew/opt/python@3/libexec/bin /opt/homebrew/bin /opt/homebrew/sbin; do
+    [ -d "$d" ] && brew="$brew${brew:+:}$d"
+  done
+  [ -n "$brew" ] || return 0
+  for d in $PATH; do
+    case ":$brew:" in *":$d:"*) continue ;; esac
+    if [ -z "$placed" ]; then
+      case $d in /usr/local/bin | /usr/bin | /bin) out="$out${out:+:}$brew" placed=1 ;; esac
+    fi
+    out="$out${out:+:}$d"
+  done
+  [ -n "$placed" ] || out="$out${out:+:}$brew"
+  export PATH="$out"
+}
+__dotfiles_brew_path
+
 case $- in
   *i*) ;;
   *) return ;;
