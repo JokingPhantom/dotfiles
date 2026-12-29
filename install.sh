@@ -3,6 +3,8 @@
 #
 #   ./install.sh            set up zsh, bash, git, readline, vim
 #   ./install.sh --tools    also install optional CLI tools the kb- commands use (bat, fd, eza, delta, ...)
+#   ./install.sh --mac      also install Mac apps and sync preferences (see README)
+#   ./install.sh --mac-extras  include editors, chat apps, Dropbox and OrbStack
 #   ./install.sh --dry-run  print what would change
 #
 # ~/.zshrc, ~/.zshenv, ~/.bashrc and ~/.gitconfig stay machine-local files that
@@ -16,12 +18,16 @@ DOTFILES=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 STAMP=$(date +%Y%m%d%H%M%S)
 DRY_RUN=0
 TOOLS=0
+MAC=0
+MAC_EXTRAS=0
 
 for arg in "$@"; do
   case $arg in
     --dry-run) DRY_RUN=1 ;;
+    --mac) MAC=1 ;;
+    --mac-extras) MAC=1; MAC_EXTRAS=1 ;;
     --tools) TOOLS=1 ;;
-    -h | --help) sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h | --help) sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "unknown option: $arg" >&2; exit 2 ;;
   esac
 done
@@ -152,6 +158,12 @@ install_tools() {
   fi
 }
 
+if [ "$MAC" = 1 ]; then
+  # shellcheck source=macos/setup.sh
+  . "$DOTFILES/macos/setup.sh"
+  mac_preflight
+fi
+
 echo "dotfiles: $DOTFILES"
 install_zsh
 install_bashrc
@@ -161,6 +173,7 @@ link "$DOTFILES/inputrc" "$HOME/.inputrc"
 link "$DOTFILES/vim/vimrc" "$HOME/.vimrc"
 run mkdir -p "$HOME/.bashrc.d"
 [ "$TOOLS" = 1 ] && install_tools
+[ "$MAC" = 1 ] && install_mac
 echo "Done. Open a new shell, or run: exec ${SHELL:-zsh}"
 if [ "${SHELL##*/}" != zsh ] && command -v zsh >/dev/null 2>&1; then
   say todo "to make zsh your login shell: chsh -s $(command -v zsh)"

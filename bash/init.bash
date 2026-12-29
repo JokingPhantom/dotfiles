@@ -17,7 +17,7 @@ esac
 # Homebrew ahead of the system's copies, just before the first system directory
 # so ~/.local/bin, rbenv and nvm still win. Same as zsh/zshenv.zsh.
 __dotfiles_brew_path() {
-  local d brew= out= placed= IFS=:
+  local d brew='' out='' placed='' IFS=:
   for d in /opt/homebrew/opt/make/libexec/gnubin /opt/homebrew/opt/curl/bin \
     /opt/homebrew/opt/python@3/libexec/bin /opt/homebrew/bin /opt/homebrew/sbin; do
     [ -d "$d" ] && brew="$brew${brew:+:}$d"

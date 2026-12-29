@@ -17,6 +17,44 @@ integrations, and kb- commands; use whichever is your login shell (zsh is the
 macOS default). `install.sh` sets up both and is safe to re-run. It moves anything it replaces to
 `<file>.pre-dotfiles.<timestamp>`. `--dry-run` shows what it would change.
 
+## New Mac
+
+On an Apple silicon Mac with [Homebrew](https://brew.sh/) installed, quit
+Vorssaint if running. From this checkout, run as the logged-in user.
+
+```sh
+./install.sh --mac --tools --dry-run
+./install.sh --mac --tools
+```
+
+This includes the shell setup above. Omit `--tools` to skip the optional CLI
+packages. Use **`--mac-extras`** in place of `--mac` to also install ChatGPT,
+Claude, Slack, Dropbox, VS Code, Sublime Text and OrbStack. Both modes skip
+apps already in /Applications or ~/Applications. See [the app list](macos/apps).
+Company VPNs, credentials, browser profiles and vault data stay local.
+
+- **Chrome and Bitwarden** — Confirm Chrome when macOS asks. If
+  [defaultbrowser](https://github.com/kerma/defaultbrowser) doesn't show
+  `* chrome`, choose Google Chrome in System Settings → Desktop & Dock →
+  Default web browser. Sign in yourself and enable the Bitwarden Chrome
+  extension through Chrome sync or the Chrome Web Store.
+- **Ghostty** — Restart to load Monokai Pro Light or the custom Vercel Dark
+  theme, 14 pt text, session restore, left Option as Alt and silent alerts.
+  Grant Accessibility for the global Control + grave accent shortcut.
+  `ghostty +validate-config` checks the configuration.
+- **Vorssaint** — Finish first-run setup, verify Launch at Login and check
+  Keep Awake, Mixer and the system monitors. If onboarding changes the
+  selection, quit and rerun the installer. The installer writes only keys in
+  [vorssaint.conf](macos/vorssaint.conf). Before changes it saves existing
+  preferences privately under `~/Library/Application Support/dotfiles/backups/`.
+  Treat those backups as sensitive.
+
+To sync later, pull the latest dotfiles and rerun with `--mac` after quitting
+Vorssaint. Ghostty files are symlinks, so edits follow this checkout. Vorssaint
+sync is one-way. To share a change, check the specific value with
+`defaults read com.vorssaint.utils menuBarCPU` (substitute the key) and edit
+the corresponding typed entry in the repo. Never commit the entire plist.
+
 ## kb- commands
 
 Every custom command is named `kb-<the command it improves>` and works like that

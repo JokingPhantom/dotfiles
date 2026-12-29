@@ -16,6 +16,8 @@ jobs:
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y zsh
       - name: shellcheck
-        run: shellcheck -s bash -x bash/*.bash lib/kb.sh bin/* install.sh test/smoke.sh
+        run: shellcheck -s bash -x bash/*.bash lib/kb.sh bin/* install.sh macos/setup.sh test/*.sh
       - name: smoke test
         run: bash test/smoke.sh
+      - name: Mac installer test
+        run: bash test/mac.sh

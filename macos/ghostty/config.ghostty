@@ -1,0 +1,37 @@
+# Ghostty config. Reload with cmd+shift+, ; see every option with
+#   ghostty +show-config --default --docs
+
+# Appearance: follow macOS light/dark.
+theme = light:Monokai Pro Light,dark:vercel-dark.ghostty
+font-size = 14
+window-padding-x = 8
+window-padding-y = 4
+window-padding-balance = true
+mouse-hide-while-typing = true
+
+# Restore windows, tabs and splits after quitting or a reboot.
+window-save-state = always
+
+# Left Option sends Alt (word jumps, Claude Code's meta keys); right Option
+# still types special characters.
+macos-option-as-alt = left
+
+# Shell integration. ssh-terminfo copies Ghostty's terminfo to hosts you ssh
+# into (staging boxes otherwise lack xterm-ghostty and break backspace/colors);
+# ssh-env falls back to xterm-256color where that copy fails.
+shell-integration-features = cursor,sudo,title,ssh-env,ssh-terminfo
+
+# Mark long commands with a silent bell when the terminal is unfocused.
+# Interactive Codex sends its own desktop notifications.
+notify-on-command-finish = unfocused
+notify-on-command-finish-after = 30s
+notify-on-command-finish-action = bell
+
+# Bells (Claude Code rings one when it needs input) bounce the dock icon and
+# mark the tab title, silently.
+bell-features = no-system,no-audio,attention,title,no-border
+
+# Drop-down terminal from any app. Needs Accessibility permission the first time.
+keybind = global:ctrl+grave_accent=toggle_quick_terminal
+quick-terminal-position = top
+quick-terminal-size = 45%
